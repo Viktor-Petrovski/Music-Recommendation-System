@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.append(os.path.join(os.path.dirname(__file__)))
+
 import streamlit as st
 from recommender_engine import get_playlist_recommendations, find_from_df_scaled
 from graph_engine import create_radar_chart
@@ -5,7 +9,15 @@ import pandas as pd
 
 @st.cache_data
 def load_search_data():
-    df_full = pd.read_csv('../data/clustered_music.csv')
+    from pathlib import Path
+    root_path = Path(__file__).parent.parent
+    data_path = root_path / "data" / "clustered_music.csv"
+
+    if not data_path.exists():
+        st.error(f"Looking for data at: {data_path.absolute()}")
+        st.stop()
+
+    df_full = pd.read_csv(data_path)
     return df_full[['track_name', 'artists', 'track_genre', 'popularity']]
 
 st.set_page_config(page_title="Music Explorer", layout="wide")

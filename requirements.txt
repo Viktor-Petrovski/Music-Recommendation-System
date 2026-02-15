@@ -4,5 +4,6 @@ matplotlib
 seaborn
 joblib
 thefuzz
-streamlit
+streamlit>=1.35.0
 plotly
+altair<5

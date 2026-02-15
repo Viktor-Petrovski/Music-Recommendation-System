@@ -3,8 +3,14 @@ import joblib
 from sklearn.metrics.pairwise import euclidean_distances
 from thefuzz import process
 
-df = pd.read_csv('../data/clustered_music.csv')
-scaler = joblib.load('../models/scaler.pkl')
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = BASE_DIR / "data" / "clustered_music.csv"
+SCALER_PATH = BASE_DIR / "models" / "scaler.pkl"
+MODEL_PATH = BASE_DIR / "models" / "kmeans_model.pkl"
+
+df = pd.read_csv(DATA_PATH)
+scaler = joblib.load(SCALER_PATH)
 
 features = ['danceability', 'energy', 'loudness', 'speechiness',
             'acousticness', 'instrumentalness', 'liveness', 'valence', 'tempo']
