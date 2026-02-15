@@ -12,17 +12,17 @@ This project moves beyond simple keyword matching. It uses **K-Means Clustering*
 ### Why these 9 attributes?
 I isolated specific audio features while discarding metadata (like popularity or release date) to ensure recommendations are based purely on **sound profile**.
 
-| Feature | Description | Importance to Recommendation                        |
-| :--- | :--- |:----------------------------------------------------|
-| **Danceability** | Tempo, rhythm stability, beat strength. | Distinguishes between ambient tracks and club hits. |
-| **Energy** | Perceptual measure of intensity/activity. | Separates high-intensity rock/EDM from soft jazz.   |
-| **Loudness** | Overall volume in decibels (dB). | Helps normalize the "presence" of the track.        |
-| **Speechiness** | Presence of spoken words. | Distinguishes between Rap and Melodic songs.        |
-| **Acousticness** | Confidence measure of acoustic nature. | Identifies "unplugged" vs. synthesized tracks.      |
-| **Instrumentalness** | Likelihood of no vocal content. | Critical for finding post-rock or classical music.  |
-| **Liveness** | Presence of an audience/live recording. | Separates studio albums from concert recordings.    |
-| **Valence** | Musical positiveness/cheerfulness. | Matches the "mood" (Happy/Bright vs. Sad/Dark).     |
-| **Tempo** | Beats per minute (BPM). | Ensures the rhythmic pace remains consistent.       |
+| Feature              | Description                               | Importance to Recommendation                        |
+|:---------------------|:------------------------------------------|:----------------------------------------------------|
+| **Danceability**     | Tempo, rhythm stability, beat strength.   | Distinguishes between ambient tracks and club hits. |
+| **Energy**           | Perceptual measure of intensity/activity. | Separates high-intensity rock/EDM from soft jazz.   |
+| **Loudness**         | Overall volume in decibels (dB).          | Helps normalize the "presence" of the track.        |
+| **Speechiness**      | Presence of spoken words.                 | Distinguishes between Rap and Melodic songs.        |
+| **Acousticness**     | Confidence measure of acoustic nature.    | Identifies "unplugged" vs. synthesized tracks.      |
+| **Instrumentalness** | Likelihood of no vocal content.           | Critical for finding post-rock or classical music.  |
+| **Liveness**         | Presence of an audience/live recording.   | Separates studio albums from concert recordings.    |
+| **Valence**          | Musical positiveness/cheerfulness.        | Matches the "mood" (Happy/Bright vs. Sad/Dark).     |
+| **Tempo**            | Beats per minute (BPM).                   | Ensures the rhythmic pace remains consistent.       |
 
 ### Data Preparation Pipeline
 1. **Deduplication:** Removed entries with identical track names and artists to prevent recommendation loops.
@@ -68,3 +68,41 @@ The project is split into three modular components for better maintainability an
 
 
 ---
+
+## How to Run the Project
+
+### Option 1: Running Locally (Standard)
+1. Ensure Python 3.11+ is installed.
+2. Install Dependencies:
+pip install -r requirements.txt
+3. Launch the Web Interface:
+streamlit run src/app.py
+Note: On Windows systems, if python is not recognized, use the Python launcher: py -m streamlit run src/app.py.
+
+### Option 2: Running with Docker (Recommended for Portability)
+This project is containerized to ensure it runs identically on any machine, bypassing local environment conflicts.
+
+1. Build the Image:
+docker build -t music-explorer .
+2. Run the Container:
+docker run -p 8501:8501 music-explorer
+3. Access the App:
+Open your browser and navigate to http://localhost:8501
+
+---
+
+### Input Format
+The engine utilizes fuzzy matching to find tracks. For the highest accuracy, enter one song per line in the following format:
+Artist - Song Name
+
+Example Input:
+Ramparts - John Frusciante 
+
+---
+
+## Tech Stack
+* Language: Python 3.11
+* Framework: Streamlit (Web UI)
+* ML Libraries: Scikit-learn (K-Means), Pandas (Data Processing), Joblib (Model Persistence)
+* Visualization: Plotly (Interactive Radar Charts)
+* Containerization: Docker
