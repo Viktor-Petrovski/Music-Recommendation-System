@@ -7,6 +7,9 @@ This project moves beyond simple keyword matching. It uses **K-Means Clustering*
 
 ---
 
+### Project Link
+```https://music-explorer.streamlit.app/```
+
 ## Data Engineering & Feature Selection
 
 ### Why these 9 attributes?
